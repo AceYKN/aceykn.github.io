@@ -3,115 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AceYKN 的课程笔记、技术文章与生活随笔，以及韩语学习、邮资查询、专注计时等在线工具。">
+  <meta name="description" content="AceYKN 的博客与在线项目，涵盖语言学习、写作、专注计时和日常查询。">
   <link rel="canonical" href="https://aceykn.github.io/">
   <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
   <title>AceYKN · 博客与项目</title>
-  <style>
-    :root{color-scheme:light dark;--bg:#f8f8f3;--ink:#163538;--muted:#536969;--line:#d7dfda;--card:#fff;--accent:#116e64}
-    @media(prefers-color-scheme:dark){
-      :root{--bg:#102023;--ink:#eff7f4;--muted:#b3c9c7;--line:#34494a;--card:#192d30;--accent:#8ddbcc}
-    }
-    *{box-sizing:border-box}
-    body{margin:auto;width:min(1080px,90%);background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
-    a{color:inherit;text-decoration:none}
-    a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-    header,nav,footer,.brand,.button,.links{display:flex;align-items:center;gap:22px}
-    header,footer{justify-content:space-between;padding:24px 0;font-size:14px}
-    .brand{font-size:20px;letter-spacing:-.6px;gap:10px}
-    .brand svg{width:34px;height:34px}
-    .hero{display:grid;grid-template-columns:43% 57%;align-items:center;margin:20px 0 48px}
-    img{width:100%;height:auto;border-radius:20px;display:block}
-    h1{font-size:clamp(52px,6vw,80px);line-height:1.05;margin:0;letter-spacing:-.065em}
-    h1 span{color:#ed7248}
-    p,footer,.links{color:var(--muted)}
-    .hero p{margin:16px 0 26px;font-size:17px}
-    .button{display:inline-flex;background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:10px;font-weight:600;gap:28px}
-    .button:hover{background:var(--accent);color:var(--bg);text-decoration:none}
-    h2{font-size:23px;margin:0 0 18px}
-    section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    article{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:21px;display:flex;flex-direction:column}
-    article:hover,article:focus-within{border-color:var(--accent)}
-    h3{display:flex;align-items:center;gap:12px;margin:0;font-size:19px}
-    h3 a:after{content:"";position:absolute;inset:0;border-radius:16px}
-    h3 svg{width:42px;height:42px;padding:9px;border-radius:12px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-    article p{font-size:15px;margin:15px 0 18px;flex:1}
-    .links{justify-content:space-between;font-size:14px}
-    .links span{color:var(--accent);font-weight:600}
-    .links a{position:relative;padding:5px;margin:-5px}
-    footer{margin-top:32px;border-top:1px solid var(--line);flex-wrap:wrap}
-    @media(max-width:900px){
-      section{grid-template-columns:repeat(2,1fr)}
-      img{height:260px;object-fit:cover}
-      .hero p{font-size:15px}
-    }
-    @media(max-width:700px){
-      .hero{grid-template-columns:1fr;gap:24px;margin:16px 0 30px}
-      img{height:auto}
-      nav,footer{gap:14px}
-      header{padding:18px 0}
-      .hero p{margin:10px 0 18px}
-    }
-    @media(max-width:580px){
-      section{grid-template-columns:1fr}
-      article{padding:18px}
-      header{gap:6px;font-size:13px}
-      .brand{gap:6px;font-size:17px}
-    }
-  </style>
+  <link rel="stylesheet" href="home.css">
+  <script defer src="home.js"></script>
 </head>
 <body>
   <header>
-    <strong class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#163e41"/><path fill="#fff" d="M5 26 16 6h3l10 20h-5l-7-14-7 14z"/><circle fill="#ff9161" cx="17" cy="23" r="3"/></svg>AceYKN</strong>
-    <nav aria-label="主导航"><a href="/blog/">博客</a><a href="#projects">项目</a><a href="https://github.com/AceYKN">GitHub ↗</a></nav>
-  </header>
-  <main>
-    <div class="hero">
-      <div>
-        <h1>AceYKN<span>.</span></h1>
-        <p>写课程笔记和生活随笔，也做些小工具。</p>
-        <a class="button" href="/blog/">阅读博客 <span aria-hidden="true">→</span></a>
-      </div>
-      <img src="coast.svg" width="620" height="300" alt="">
+    <div class="scene"><img alt=""></div>
+    <div class="wrap">
+      <h1>AceYKN</h1>
+      <nav><a href="/blog/">博客</a><a href="https://github.com/AceYKN">GitHub ↗</a></nav>
+      <button id="shuffle" hidden aria-label="随机换一张风景照片">
+        <span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>
+      </button>
     </div>
-    <h2 id="projects">在线项目</h2>
-    <section aria-labelledby="projects">
-      <article>
-        <h3><svg aria-hidden="true" viewBox="0 0 24 24" style="background:#fde5db;color:#a13e24"><path d="M3 6h10M8 3v3M18 4v17m0-10h4M12 14a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg><a href="/hangul-step/">初见韩语</a></h3>
-        <p>从韩文字母开始，练习拼读和短文阅读。</p>
-        <div class="links"><span aria-hidden="true">打开项目 ↗</span><a href="https://github.com/AceYKN/hangul-step" aria-label="初见韩语 源码">源码</a></div>
+  </header>
+  <main class="wrap">
+    <div class="bar">
+      <h2>在线项目 <small>10</small></h2>
+      <div id="filters" hidden role="group" aria-label="项目分类">
+        <button aria-pressed="true">全部</button>
+        <button aria-pressed="false">语言</button>
+        <button aria-pressed="false">效率</button>
+        <button aria-pressed="false">生活</button>
+      </div>
+    </div>
+    <section aria-label="项目列表">
+      <article data-group="语言">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h14v11H8l-5 4v-4H2zM19 9h3v12l-5-3h-5"/></svg>
+        <div><h3><a href="https://acesentence.pages.dev/">语镜 LinguaLens</a></h3>
+          <p>拆解外语句子，理解词义和语法结构。</p>
+        </div>
+        <a class="source" aria-label="语镜 LinguaLens 源码" href="https://github.com/AceYKN/lingualens">源码</a>
       </article>
-      <article>
-        <h3><svg aria-hidden="true" viewBox="0 0 24 24" style="background:#dceafa;color:#245d97"><path d="M2 5h20v14H2zM2 6l10 8 10-8"/></svg><a href="/PostAtlas/">PostAtlas</a></h3>
-        <p>查各地邮资，了解明信片和信件怎么寄。</p>
-        <div class="links"><span aria-hidden="true">打开项目 ↗</span><a href="https://github.com/AceYKN/PostAtlas" aria-label="PostAtlas 源码">源码</a></div>
+      <article data-group="语言">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4h18v5M12 2v2M7 9h10l-5 4v8H9M3 15h18"/></svg>
+        <div><h3><a href="https://hanzi-regional-glyphs.pages.dev/">字形 HanGlyph</a></h3>
+          <p>对照汉字在不同地区的写法和读音。</p>
+        </div>
+        <a class="source" aria-label="字形 HanGlyph 源码" href="https://github.com/AceYKN/hanzi-regional-glyphs">源码</a>
       </article>
-      <article>
-        <h3><svg aria-hidden="true" viewBox="0 0 24 24" style="background:#d9f0e7;color:#19634e"><path d="M21 3C18 7 4 2 4 14a7 7 0 0 0 7 7C22 21 21 8 21 3ZM3 22l12-12"/></svg><a href="/zenflow/">ZenFlow · 静流</a></h3>
-        <p>选一段环境音，开始一次番茄钟专注。</p>
-        <div class="links"><span aria-hidden="true">打开项目 ↗</span><a href="https://github.com/AceYKN/zenflow" aria-label="ZenFlow · 静流 源码">源码</a></div>
+      <article data-group="语言">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h10M8 3v3M18 4v17m0-10h4M12 14a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>
+        <div><h3><a href="/hangul-step/">初见韩语</a></h3>
+          <p>从韩文字母开始，练习拼读和短文阅读。</p>
+        </div>
+        <a class="source" aria-label="初见韩语 源码" href="https://github.com/AceYKN/hangul-step">源码</a>
       </article>
-      <article>
-        <h3><svg aria-hidden="true" viewBox="0 0 24 24" style="background:#ebe4fa;color:#624597"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg><a href="/PaperMD/">PaperMD</a></h3>
-        <p>实时预览 Markdown，调整排版并导出 PDF。</p>
-        <div class="links"><span aria-hidden="true">打开项目 ↗</span><a href="https://github.com/AceYKN/PaperMD" aria-label="PaperMD 源码">源码</a></div>
+      <article data-group="语言">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18m6-18v18"/></svg>
+        <div><h3><a href="/htmllearning/gojuon.html">日语五十音</a></h3>
+          <p>按行查找平假名和对应的罗马音。</p>
+        </div>
+        <a class="source" aria-label="日语五十音 源码" href="https://github.com/AceYKN/htmllearning/blob/main/gojuon.html">源码</a>
       </article>
-      <article>
-        <h3><svg aria-hidden="true" viewBox="0 0 24 24" style="background:#f9ebca;color:#86590f"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg><a href="/world-time/">World Time</a></h3>
-        <p>在地图上选择时区，对照各地的当前时间。</p>
-        <div class="links"><span aria-hidden="true">打开项目 ↗</span><a href="https://github.com/AceYKN/world-time" aria-label="World Time 源码">源码</a></div>
+      <article data-group="效率">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>
+        <div><h3><a href="/PaperMD/">PaperMD</a></h3>
+          <p>实时预览 Markdown，调整排版并导出 PDF。</p>
+        </div>
+        <a class="source" aria-label="PaperMD 源码" href="https://github.com/AceYKN/PaperMD">源码</a>
       </article>
-      <article>
-        <h3><svg aria-hidden="true" viewBox="0 0 24 24" style="background:#fce2ec;color:#a83663"><path d="M2 7h20v14H2zM7 2l5 5 5-5M9 13v2m6-2v2"/></svg><a href="/bilibiliplaylistlength/">B 站时长计算器</a></h3>
-        <p>计算视频合集总时长和倍速观看时间。</p>
-        <div class="links"><span aria-hidden="true">打开项目 ↗</span><a href="https://github.com/AceYKN/bilibiliplaylistlength" aria-label="B 站时长计算器 源码">源码</a></div>
+      <article data-group="效率">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3C18 7 4 2 4 14a7 7 0 0 0 7 7C22 21 21 8 21 3ZM3 22l12-12"/></svg>
+        <div><h3><a href="/zenflow/">ZenFlow · 静流</a></h3>
+          <p>选一段环境音，开始一次番茄钟专注。</p>
+        </div>
+        <a class="source" aria-label="ZenFlow · 静流 源码" href="https://github.com/AceYKN/zenflow">源码</a>
+      </article>
+      <article data-group="生活">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 8 10-8"/></svg>
+        <div><h3><a href="/PostAtlas/">PostAtlas</a></h3>
+          <p>查各地邮资，了解明信片和信件怎么寄。</p>
+        </div>
+        <a class="source" aria-label="PostAtlas 源码" href="https://github.com/AceYKN/PostAtlas">源码</a>
+      </article>
+      <article data-group="生活">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>
+        <div><h3><a href="/world-time/">World Time</a></h3>
+          <p>在地图上选择时区，对照各地的当前时间。</p>
+        </div>
+        <a class="source" aria-label="World Time 源码" href="https://github.com/AceYKN/world-time">源码</a>
+      </article>
+      <article data-group="效率">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h20v14H2zM7 2l5 5 5-5M9 13v2m6-2v2"/></svg>
+        <div><h3><a href="/bilibiliplaylistlength/">B 站时长计算器</a></h3>
+          <p>计算视频合集总时长和倍速观看时间。</p>
+        </div>
+        <a class="source" aria-label="B 站时长计算器 源码" href="https://github.com/AceYKN/bilibiliplaylistlength">源码</a>
+      </article>
+      <article data-group="生活">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2h16v20H4zM8 6h8M8 11h1m3 0h1m3 0h.1M8 15h1m3 0h1m3 0v3M8 18h5"/></svg>
+        <div><h3><a href="/htmllearning/simple-calculator.html">简易计算器</a></h3>
+          <p>输入两个数字，进行加减乘除运算。</p>
+        </div>
+        <a class="source" aria-label="简易计算器 源码" href="https://github.com/AceYKN/htmllearning/blob/main/simple-calculator.html">源码</a>
       </article>
     </section>
   </main>
-  <footer>
-    <a href="/my-note/">Studiorum · 旧版笔记归档 ↗</a>
-    <nav aria-label="站点资料"><a href="/robots.txt">robots.txt</a><a href="/llms.txt">llms.txt</a></nav>
+  <footer class="wrap">
+    <a href="/my-note/">Studiorum · 旧版笔记归档</a>
+    <nav><a href="https://github.com/AceYKN/aceykn.github.io/tree/main/photos">摄影来源</a><a href="/robots.txt">robots.txt</a><a href="/llms.txt">llms.txt</a></nav>
   </footer>
 </body>
 </html>
