@@ -27,7 +27,7 @@ function palette(img) {
   if (tone) document.documentElement.style.setProperty('--tone',tone)
 }
 
-async function changePhoto() {
+async function changePhoto(event) {
   if (shuffle.disabled) return
   shuffle.disabled = true
   const next = current ? (current + Math.floor(Math.random()*29))%30+1 : Math.floor(Math.random()*30)+1
@@ -37,17 +37,26 @@ async function changePhoto() {
   img.src = 'photos/'+number+'.webp'
   try {
     await img.decode()
-    const old = scene.querySelector('img')
-    scene.append(img)
+    const old = scene.firstElementChild
+    const layer = document.createElement('div')
+    layer.className = 'landscape'
+    layer.style.backgroundImage = 'url("'+img.src+'")'
+    layer.append(img)
+    scene.append(layer)
     current = next
     try { sessionStorage.setItem('photo',next) } catch {}
     shuffle.hidden = false
     try { palette(img) } catch {}
     if (!reduced.matches && img.animate) {
-      await img.animate([
-        {clipPath:'inset(0 100% 0 0)',filter:'brightness(1.2)',scale:1.1},
-        {clipPath:'inset(0 0% 0 0)',filter:'brightness(1)',scale:1}
-      ],{duration:850,easing:ease}).finished
+      const button = shuffle.getBoundingClientRect()
+      const x = event?.clientX || button.x+button.width/2
+      const y = event?.clientY || button.y+button.height/2
+      const radius = Math.hypot(innerWidth,innerHeight)
+      const frames = event ? [
+        {clipPath:`circle(0px at ${x}px ${y}px)`},
+        {clipPath:`circle(${radius}px at ${x}px ${y}px)`}
+      ] : [{opacity:0, transform:'scale(1.035)'},{opacity:1, transform:'scale(1)'}]
+      await layer.animate(frames,{duration:1050,easing:ease}).finished
     }
     old.remove()
   } catch {
@@ -58,10 +67,10 @@ async function changePhoto() {
 }
 changePhoto()
 shuffle.onclick = changePhoto
-const header = document.querySelector('header')
+const header = document.documentElement
 header.onpointermove = e => {
   if (reduced.matches || e.pointerType !== 'mouse') return
-  const r = header.getBoundingClientRect()
+  const r = {width:innerWidth,height:innerHeight,top:0}
   scene.style.setProperty('--x',(0.5-e.clientX/r.width)*2+'%')
   scene.style.setProperty('--y',(0.5-(e.clientY-r.top)/r.height)*4+'%')
 }
