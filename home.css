@@ -25,7 +25,7 @@ header .wrap,footer,.bar {justify-content:space-between}
 header .wrap {position:relative;height:clamp(128px,12vw,174px);align-items:baseline;padding-top:20px;text-shadow:0 1px 5px #000a}
 h1 {font:normal 29px Georgia,serif;letter-spacing:-1px;margin:0}
 nav {gap:22px;font-size:14px}
-#shuffle {position:absolute;bottom:15px;right:0;gap:12px;border-radius:30px;padding:9px 14px;background:#10181970;backdrop-filter:blur(12px);font:12px monospace;letter-spacing:1px}
+#shuffle {position:absolute;bottom:15px;right:0;border-radius:50%;padding:12px;background:#10181970;backdrop-filter:blur(12px)}
 #shuffle svg {width:16px;height:16px}
 #shuffle:hover {background:#101819ab}
 .bar {padding:32px 0 20px}

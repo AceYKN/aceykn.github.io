@@ -42,7 +42,6 @@ async function changePhoto() {
     current = next
     try { sessionStorage.setItem('photo',next) } catch {}
     shuffle.hidden = false
-    shuffle.querySelector('span').textContent = number+' / 30'
     try { palette(img) } catch {}
     if (!reduced.matches && img.animate) {
       await img.animate([
